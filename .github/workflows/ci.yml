@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [ "3.10", "3.11", "3.12", "3.13", "3.14", "3.15" ]
+        python: [ "3.11", "3.12", "3.13", "3.14", "3.15" ]
     name: python-${{ matrix.python }}
     steps:
       - name: Checkout
@@ -39,7 +39,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@main
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: "pip"
       - name: Setup
         run: pip install -r requirements.txt
