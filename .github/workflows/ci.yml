@@ -24,7 +24,8 @@ jobs:
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Lint (pylint)
-        run: pylint *.py
+        # Workaround for pylint-dev/pylint#11528; requires pytest with dill 0.4.2
+        run: pylint ${{ matrix.python == '3.15' && '--jobs=1' || '' }} *.py
       - name: Lint (ruff)
         run: ruff check --output-format=github .
       - name: Lint (pyrefly)
